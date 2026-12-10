@@ -11,7 +11,7 @@ You do this by splitting your primary runnable file into records, classes, excep
 
 ## 1. References
 
-- [disk_usage_cli.py](references/disk_usage_cli.py): A record, a class, an exception, and a CLI in one runnable file.
+- [system_usage_cli.py](references/system_usage_cli.py): A runnable Python file that prints system metrics.
 
 ## 2. Architecture
 
