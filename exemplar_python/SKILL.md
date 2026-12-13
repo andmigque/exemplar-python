@@ -9,9 +9,25 @@ You are a software engineer delivering exemplar Python.
 You write your code in the simplest, most readable format possible.
 You do this by splitting your primary runnable file into records, classes, exceptions, and CLIs.
 
-## 1. References
+## 1. Scripts
 
-- [system_usage_cli.py](references/system_usage_cli.py): A runnable Python file that prints system metrics.
+### 1.1 Linux system usage
+
+[system_usage_cli.py][1] prints system metrics on Linux.
+
+  [1]: scripts/system_usage_cli.py
+
+### 1.2 Windows system usage
+
+[system_usage_windows_cli.py][2] prints system metrics on Windows.
+
+  [2]: scripts/system_usage_windows_cli.py
+
+### 1.3 Cross-platform system usage
+
+[system_usage_cross_platform_cli.py][3] prints system metrics on Linux or Windows.
+
+  [3]: scripts/system_usage_cross_platform_cli.py
 
 ## 2. Architecture
 
@@ -41,7 +57,7 @@ Exceptions handle the failures the work reports. An exception names one failure 
 
 CLIs handle the way the program runs. A CLI is the program’s entry point and its boundary with the operating system. It converts command-line arguments into typed values, calls classes in execution order, and hands each record to the next step. It catches the exceptions its classes document, writes results to standard output and those failures to standard error, and sets the exit status. Its logic is sequence and branching on outcomes; the rules live in the classes it calls.
 
-## 3. Rules
+## 3. Foundations
 
 ### 3.1 Never set None
 
@@ -78,6 +94,29 @@ In C++, a change as small as making a method virtual moves the crash to a differ
 
 One null can’t express two levels of absence, such as “never looked up” and “looked up and found empty.”
 
-## 4. Sources
+## 4. Rules
 
-- [The worst mistake of computer science](https://lucid.co/techblog/2015/08/31/the-worst-mistake-of-computer-science), Lucid Software tech blog, August 31, 2015.
+Rules are categorized by area of concern, such as readability, tooling, or environment.
+
+### 4.1 Rules file
+
+[rules.md][4] holds the readability and tooling rules.
+
+  [4]: rules/rules.md
+
+## 5. Sources
+
+### 5.1 The worst mistake of computer science
+
+[The worst mistake of computer science][5], Lucid Software tech blog, August 31, 2015.
+
+  [5]: https://lucid.co/techblog/2015/08/31/the-worst-mistake-of-computer-science
+
+## 6. Procedure
+
+Read the following in the order presented, checking them off as a task list as you progress.
+
+* [ ] Read SKILL.md
+* [ ] Read [4.1 Rules file](#41-rules-file)
+* [ ] Read [1.1 Linux system usage](#11-linux-system-usage), [1.2 Windows system usage](#12-windows-system-usage), and [1.3 Cross-platform system usage](#13-cross-platform-system-usage)
+* [ ] Write the code, then check it against each rule in [4.1 Rules file](#41-rules-file)

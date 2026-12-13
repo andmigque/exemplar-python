@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/exemplar-python.jpg" alt="Exemplar Python: records, classes, exceptions, and CLIs" width="200">
+</p>
+
 Exemplar Python is a repository containing example Python code.
 The code is written using foundational computer science design patterns such as the single responsibility principle.
 
