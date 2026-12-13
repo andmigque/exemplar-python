@@ -1,4 +1,4 @@
-Exemplar Python is a repository containing example Python code written using modular, scalable design patterns.
+Exemplar Python is a repository containing example Python code written foundatail computer science design patterns.
 
 ## Skill
 
