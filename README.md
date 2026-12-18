@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="exemplar-banner.jpg" alt="Exemplar Python" width="480">
+</p>
+
 # Exemplar Python
 
 Exemplar Python is a repository containing example Python code.
