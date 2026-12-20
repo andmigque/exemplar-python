@@ -103,6 +103,62 @@ def external_imports(tree: ast.Module, folder: Path) -> list[str]:
     )
 
 
+def pipeline_lines(tree: ast.Module) -> list[int]:
+    """Find literal shell pipelines and explicit process-to-process stdout links.
+
+    This static check cannot resolve commands assembled at runtime.
+    """
+    names = {}
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for item in node.names:
+                names[item.asname or item.name] = item.name
+        elif isinstance(node, ast.ImportFrom) and node.module in {"os", "subprocess"}:
+            for item in node.names:
+                names[item.asname or item.name] = f"{node.module}.{item.name}"
+
+    shells = {"os.system", "os.popen", "subprocess.getoutput", "subprocess.getstatusoutput"}
+    processes = {"subprocess." + name for name in (
+        "run", "Popen", "call", "check_call", "check_output"
+    )}
+    lines = []
+    for call in ast.walk(tree):
+        if not isinstance(call, ast.Call):
+            continue
+        root, dot, method = ast.unparse(call.func).partition(".")
+        target = names.get(root, root) + dot + method
+        if target not in shells | processes:
+            continue
+        options = {kw.arg: kw.value for kw in call.keywords}
+        source = options.get("stdin", options.get("input"))
+        if isinstance(source, ast.Attribute) and source.attr == "stdout":
+            lines.append(call.lineno)
+            continue
+
+        command = call.args[0] if call.args else options.get("args", options.get("command"))
+        if isinstance(command, (ast.List, ast.Tuple)):
+            if len(command.elts) < 3:
+                continue
+            program, flags, command = command.elts[:3]
+            if not isinstance(program, ast.Constant) or not isinstance(program.value, str):
+                continue
+            if program.value.rsplit("/", 1)[-1] not in {"sh", "bash", "dash", "ksh", "zsh"}:
+                continue
+            if not isinstance(flags, ast.Constant) or flags.value not in ("-c", "-lc"):
+                continue
+        elif target not in shells:
+            shell = options.get("shell")
+            if not isinstance(shell, ast.Constant) or not shell.value:
+                continue
+        if isinstance(command, ast.Constant) and isinstance(command.value, str):
+            # Skip quoted arguments, escaped characters and logical OR.
+            if any(token == "|" for token in re.findall(
+                r"""'(?:[^']*)'|"(?:\\.|[^"\\])*"|\\.|\|\||\|""", command.value
+            )):
+                lines.append(call.lineno)
+    return lines
+
+
 class ScriptRulesTest(unittest.TestCase):
     """Each test checks one rule against every script."""
 
@@ -231,17 +287,11 @@ class ScriptRulesTest(unittest.TestCase):
                 self.assertLessEqual(len(script.lines), LINE_LIMIT)
 
     def test_no_text_pipeline(self) -> None:
-        """rules.md 1.1.3: Do not build a unix text processing pipeline. No script runs subprocesses."""
+        """rules.md 1.1.3: reject text pipelines, including explicit stdout links."""
         for script in self.scripts:
-            for node in ast.walk(script.tree):
-                if isinstance(node, ast.Import):
-                    names = [alias.name for alias in node.names]
-                elif isinstance(node, ast.ImportFrom):
-                    names = [node.module or ""]
-                else:
-                    continue
-                with self.subTest(script=script.name, line=node.lineno):
-                    self.assertNotIn("subprocess", names)
+            for line in pipeline_lines(script.tree):
+                with self.subTest(script=script.name, line=line):
+                    self.fail("Unix text-processing pipeline detected")
 
     # Private: only the cohesion and entry point checks classify declarations.
     @classmethod
