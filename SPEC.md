@@ -143,25 +143,30 @@ The SDLC phase is taken from 3.1 through 3.8. Each line item in the Specificatio
 | 5.8 | MUST | Place sources last in SKILL.md | Development |
 | 5.9 | MUST | Name, in SKILL.md, each package outside the Python standard library that a script needs, the reason it is needed under [3.4.1](#34-development), and the exit status when it is missing | Development |
 | 5.10 | MUST | Use the exemplar-banner.jpg in the repository's README.md banner | Maintenance |
+| 5.11 | MUST | Write sources as a head
 
 ## 6. Sources
 
 6.1 [NIST SP 800-218][1]
 
+  [1]: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf
+
 6.2 [JSON-RPC 2.0 Specification][2]
+
+  [2]: https://www.jsonrpc.org/specification
 
 6.3 [Agent Skills specification][3]
 
+  [3]: https://agentskills.io/specification
+
 6.4 [Rethinking skills and prompts for GPT-6 Astra][4]
 
-6.5 [Creating a default community health file][6]
-
-6.6 [ISO 24495-1][7]
-
-  [1]: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-218.pdf
-  [2]: https://www.jsonrpc.org/specification
-  [3]: https://agentskills.io/specification
   [4]: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
+
+6.5 [Creating a default community health file][5]
+
   [5]: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/about-community-profiles-for-public-repositories
-  [6]: https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/creating-a-default-community-health-file
-  [7]: https://www.iso.org/standard/78907.html
+
+6.6 [ISO 24495-1][6]
+
+  [6]: https://www.iso.org/standard/78907.html
