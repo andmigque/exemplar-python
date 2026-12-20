@@ -11,7 +11,8 @@
       "assertions": [
         "tests.test_scripts.ScriptRulesTest.test_imports_standard_library passes for generated/system_usage_windows_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_never_assigns_none passes for generated/system_usage_windows_cli.py",
-        "tests.test_scripts.ScriptRulesTest.test_role_order passes for generated/system_usage_windows_cli.py",
+        "tests.test_scripts.ScriptRulesTest.test_role_cohesion passes for generated/system_usage_windows_cli.py",
+        "tests.test_scripts.ScriptRulesTest.test_cli_entry_point passes for generated/system_usage_windows_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_records_are_frozen passes for generated/system_usage_windows_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_print_only_in_main passes for generated/system_usage_windows_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_docstring_sections passes for generated/system_usage_windows_cli.py",
@@ -31,7 +32,8 @@
       "assertions": [
         "tests.test_scripts.ScriptRulesTest.test_imports_standard_library passes for generated/system_usage_cross_platform_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_never_assigns_none passes for generated/system_usage_cross_platform_cli.py",
-        "tests.test_scripts.ScriptRulesTest.test_role_order passes for generated/system_usage_cross_platform_cli.py",
+        "tests.test_scripts.ScriptRulesTest.test_role_cohesion passes for generated/system_usage_cross_platform_cli.py",
+        "tests.test_scripts.ScriptRulesTest.test_cli_entry_point passes for generated/system_usage_cross_platform_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_records_are_frozen passes for generated/system_usage_cross_platform_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_print_only_in_main passes for generated/system_usage_cross_platform_cli.py",
         "tests.test_scripts.ScriptRulesTest.test_docstring_sections passes for generated/system_usage_cross_platform_cli.py",
