@@ -42,6 +42,10 @@ Add a comment above each private method stating why it is private.
 
 Main calls each method directly, in execution order.
 
+#### 1.4.2 CLI entry point
+
+Define exactly one top-level `main()` in each `<name>_cli.py` file.
+
 ### 1.5 Single point of change
 
 #### 1.5.1 One change, one place
@@ -54,9 +58,9 @@ Don't write code that makes us change multiple places for one change.
 
 Keep every file at 1,000 lines or fewer, as counted by `wc -l`.
 
-#### 1.6.2 One file
+#### 1.6.2 Role cohesion
 
-Under the limit, keep one file, in this order: records, exceptions, classes, main.
+Under the limit, keep one file. Group top-level declarations of the same role together within each file. Records, exceptions, classes, and main may appear in any group order.
 
 #### 1.6.3 Split the file
 
