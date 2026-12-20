@@ -143,7 +143,7 @@ The SDLC phase is taken from 3.1 through 3.8. Each line item in the Specificatio
 | 5.8 | MUST | Place sources last in SKILL.md | Development |
 | 5.9 | MUST | Name, in SKILL.md, each package outside the Python standard library that a script needs, the reason it is needed under [3.4.1](#34-development), and the exit status when it is missing | Development |
 | 5.10 | MUST | Use the exemplar-banner.jpg in the repository's README.md banner | Maintenance |
-| 5.11 | MUST | Write sources as a head
+| 5.11 | MUST | Write sources as links and citations only, no descriptions | Maintenance |
 
 ## 6. Sources
 
