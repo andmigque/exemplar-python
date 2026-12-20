@@ -221,18 +221,18 @@ Text that requires attribution to someone other than the author of the repositor
 
 ### 8.1 The worst mistake of computer science
 
-[The worst mistake of computer science][5], Lucid Software tech blog, August 31, 2015.
+[The worst mistake of computer science][5]
 
   [5]: https://lucid.co/techblog/2015/08/31/the-worst-mistake-of-computer-science
 
 ### 8.2 Agent Skills specification
 
-[Specification][6], Agent Skills, updated August 4, 2026.
+[Specification][6]
 
   [6]: https://agentskills.io/specification
 
-### 8.3 Rethinking skills and prompts for GPT-6 Astra
+### 8.3 Skills and prompts for GPT-6 Astra
 
-[Rethinking skills and prompts for GPT-6 Astra][7], OpenAI Developers blog.
+[Rethinking skills and prompts for GPT-6 Astra][7]
 
   [7]: https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra
