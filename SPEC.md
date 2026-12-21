@@ -135,15 +135,15 @@ The SDLC phase is taken from 3.1 through 3.8. Each line item in the Specificatio
 | --- | --- | --- | --- |
 | 5.1 | MUST | Contain a folder that conforms to the [Agent Skills specification][3] | Design |
 | 5.2 | MUST NOT | Name a folder in the skill folder references, contrary to the [Agent Skills specification][3], to ensure specificity of intent | Design |
-| 5.3 | MUST | Limit folders in the skill folder to `scripts/`, `rules/`, `data/`, `templates/`, `outputs/`, `schema/`, `tests/`, `evals/`, and `generated/` | Design |
-| 5.4 | MUST | Write the SKILL.md file so that both the agent and the human can run it | Development |
-| 5.5 | MUST | Pass the tests in `tests/` | Testing |
-| 5.6 | SHOULD | Use only the Python standard library in scripts | Development |
+| 5.3 | SHOULD | Limit folders in the skill folder to `scripts/`, `rules/`, `data/`, `templates/`, `outputs/`, `schema/`, `tests/`, `evals/`, and `generated/` | Design |
+| 5.4 | SHOULD | Write the SKILL.md file so that both the agent and the human can run it | Development |
+| 5.5 | SHOULD | Pass the tests in `tests/` | Testing |
+| 5.6 | MAY | Use only the Python standard library in scripts | Development |
 | 5.7 | SHOULD | Conform to [iso-24495-plain-language specification][7] | Development |
 | 5.8 | MUST | Place sources last in SKILL.md | Development |
 | 5.9 | MUST | Name, in SKILL.md, each package outside the Python standard library that a script needs, the reason it is needed under [3.4.1](#34-development), and the exit status when it is missing | Development |
-| 5.10 | MUST | Use the exemplar-banner.jpg in the repository's README.md banner | Maintenance |
-| 5.11 | MUST | Write sources as links and citations only, no descriptions | Maintenance |
+| 5.10 | MUST | Use a scaleable vector graphic banner in the README.md specific to the repository's purpose| Maintenance |
+| 5.11 | SHOULD | Write sources as links and citations only, no descriptions | Maintenance |
 
 ## 6. Sources
 
