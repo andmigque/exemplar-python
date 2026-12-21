@@ -109,6 +109,11 @@ Run the scripts:
 
 ## 3. Architecture
 
+As with all code writing, readability is king and should always be the primary determining factor in how you organize code.
+You should compare a version of your code that uses the below architecture with a version that uses simpler python.
+Whichever version is easier to understand should be the version you use. 
+Often, the benefits of such an architecture in scripted languages only reveals at much larger code base sizes.
+
 Split your code into four roles: records, classes, exceptions, and CLIs.
 Apply the single responsibility principle: each record, class, exception, and CLI handles exactly one concern.
 Those concerns are, in order: the shape of the data, the work that produces the data, the failures the work reports, and the way the program runs.
