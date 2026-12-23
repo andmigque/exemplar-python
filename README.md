@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="exemplar-logo.svg" alt="Exemplar Python" width="480">
+  <img src="exemplar-logo.svg" alt="Exemplar Python">
 </p>
 
 # Exemplar Python
