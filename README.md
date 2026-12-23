@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="exemplar-banner.jpg" alt="Exemplar Python" width="480">
+  <img src="exemplar-logo.svg" alt="Exemplar Python" width="480">
 </p>
 
 # Exemplar Python
@@ -14,9 +14,9 @@ The code is written using foundational computer science design patterns such as 
 
 Use the [exemplar-python/SKILL.md](exemplar-python/SKILL.md) to learn how to write exemplar Python.
 
-## Eval
+## Prompt
 
-Use the [exemplar-python/evals/evals.json](exemplar-python/evals/evals.json) to evaluate the ability of the developer to write exemplar python.
+Use prompts [exemplar-python/evals/evals.json](exemplar-python/evals/evals.json) to evaluate the ability of the developer to write exemplar python.
 
 ## License
 
